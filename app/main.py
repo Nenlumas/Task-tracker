@@ -36,6 +36,15 @@ def _record(resp):
     return resp
 
 
+@app.get("/")
+def index():
+    return jsonify(
+        name="Task Tracker API",
+        version=os.getenv("APP_VERSION", "dev"),
+        endpoints=["/health", "/tasks", "/metrics"],
+    )
+
+
 @app.get("/health")
 def health():
     return jsonify(status="ok", version=os.getenv("APP_VERSION", "dev"))

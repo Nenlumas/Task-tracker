@@ -7,6 +7,11 @@ class TaskApiTests(unittest.TestCase):
     def setUp(self):
         self.c = app.test_client()
 
+    def test_index(self):
+        r = self.c.get("/")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.get_json()["name"], "Task Tracker API")
+
     def test_health(self):
         r = self.c.get("/health")
         self.assertEqual(r.status_code, 200)
